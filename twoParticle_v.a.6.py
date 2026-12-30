@@ -54,8 +54,15 @@ import psutil
 import glob
 import re
 
-# os.environ["IMAGEIO_FFMPEG_EXE"]="/opt/miniconda3/bin/ffmpeg"
-os.environ["IMAGEIO_FFMPEG_EXE"]="/envs/py311_he34sim/bin/ffmpeg"
+# Respect explicit configuration; otherwise use FFmpeg from the active environment.
+# If unavailable, leave discovery to MoviePy/imageio.
+# BEGIN portable FFmpeg discovery
+import shutil
+if "IMAGEIO_FFMPEG_EXE" not in os.environ:
+    ffmpeg_exe = shutil.which("ffmpeg")
+    if ffmpeg_exe is not None:
+        os.environ["IMAGEIO_FFMPEG_EXE"] = ffmpeg_exe
+# END portable FFmpeg discovery
 from moviepy.editor import ImageSequenceClip
 import cv2
 
