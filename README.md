@@ -2,6 +2,38 @@
 
 
 
+## Small reproducible CPU reference
+
+Use this path for a quick unattended check without the archived notebook environment:
+
+    python3.11 -m venv ./envs/halo-smoke
+    source ./envs/halo-smoke/bin/activate
+    python -m pip install -r requirements-smoke.txt
+    python -m smoke.halo_split_step --output smoke-report.json
+    python -m unittest discover -s tests -v
+
+Python 3.11 or 3.12 with NumPy 1.26.4 is supported by this fixture. On
+Windows, activate the environment using its Scripts/activate command instead.
+The smoke run is a dimensionless, 12^4 periodic lattice with unequal particle
+masses and the compact-cosine contact profile, split into half-potential,
+full kinetic and half-potential steps. It uses exact native DFT frequencies.
+The JSON report records Python/NumPy versions, all settings, measured errors,
+and the 1e-11 tolerance. Checks cover the interacting norm, simultaneous
+lattice translations, time reversibility, free kinetic energy and an
+independent analytic free Fourier-mode phase.
+
+This is an independent small reference, **not** a reproduction of a historical
+helium calculation or experimental result. It does not validate archived
+momentum axes, quadrature conventions or physical parameters. It needs
+no laboratory data, cache, FFmpeg, Numba, or FFTW.
+
+The historical Jupytext exports are intentionally notebook-oriented rather
+than unattended entry points: convert to notebooks as below and execute the
+appropriate setup/model cells in the selected Conda environment. The explicit
+assert-False guards stop accidental Run All of long production sweeps; leave
+them intact. The smoke command above is the supported unattended check, not
+an instruction to run the archived sweeps.
+
 ## Dev env setup
 I use [`miniconda`](https://docs.anaconda.com/miniconda/) to manage the python packages for this project, please have it installed in order to follow this setup guide.
 I am using python 3.11 (as of Oct 2024) since this is the only version that somewhat satisfies all dependencies. At some point, I would like to move to python 3.12 to utilise the new typing features.
@@ -93,7 +125,8 @@ Because I'm using VSCode so I have to do these manual conversions, if you use ju
 Random command logs needed to get shit working 
 ```bash
 which ffmpeg
-# and then update os.environ["IMAGEIO_FFMPEG_EXE"]
+# PATH discovery is automatic; set IMAGEIO_FFMPEG_EXE before Jupyter only
+# if you need an explicit executable override.
 
 conda install matplotlib --update-deps --force-reinstall
 

@@ -1,0 +1,2 @@
+# CPU reference fixture only; separate from the archived Conda notebook environment.
+numpy==1.26.4
